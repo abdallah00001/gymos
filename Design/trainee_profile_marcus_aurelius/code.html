@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trainee Profile - Marcus Aurelius | Kinetic Authority</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#0e0e0e",
+              "primary-fixed-dim": "#afd500",
+              "outline-variant": "#444933",
+              "on-background": "#e5e2e1",
+              "surface-container-highest": "#353534",
+              "on-primary-fixed-variant": "#3d4c00",
+              "on-tertiary-fixed-variant": "#862200",
+              "on-tertiary-fixed": "#3b0900",
+              "surface-container-low": "#1c1b1b",
+              "primary-fixed": "#c8f308",
+              "on-primary-fixed": "#171e00",
+              "tertiary": "#ffffff",
+              "on-primary": "#293500",
+              "inverse-on-surface": "#313030",
+              "on-secondary": "#233144",
+              "inverse-primary": "#526600",
+              "surface-tint": "#afd500",
+              "on-surface-variant": "#c5c9ad",
+              "secondary-fixed": "#d5e3fd",
+              "on-secondary-container": "#abb9d2",
+              "background": "#131313",
+              "tertiary-container": "#ffdbd1",
+              "on-error-container": "#ffdad6",
+              "surface-container-high": "#2a2a2a",
+              "surface": "#131313",
+              "secondary-container": "#3c4a5e",
+              "secondary": "#b9c7e0",
+              "tertiary-fixed-dim": "#ffb5a0",
+              "on-surface": "#e5e2e1",
+              "on-secondary-fixed-variant": "#3a485c",
+              "surface-dim": "#131313",
+              "error-container": "#93000a",
+              "on-secondary-fixed": "#0d1c2f",
+              "surface-variant": "#353534",
+              "on-tertiary": "#5f1500",
+              "outline": "#8f9379",
+              "primary": "#ffffff",
+              "error": "#ffb4ab",
+              "surface-bright": "#393939",
+              "primary-container": "#c8f308",
+              "inverse-surface": "#e5e2e1",
+              "on-primary-container": "#576c00",
+              "on-error": "#690005",
+              "secondary-fixed-dim": "#b9c7e0",
+              "tertiary-fixed": "#ffdbd1",
+              "surface-container": "#201f1f",
+              "on-tertiary-container": "#ba3200"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #131313;
+        color: #e5e2e1;
+      }
+      .font-lexend { font-family: 'Lexend', sans-serif; }
+      .glass-panel {
+        background: rgba(53, 53, 52, 0.6);
+        backdrop-filter: blur(20px);
+      }
+      .kinetic-border {
+        border-bottom: 4px solid #c8f308;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="bg-[#1C1B1B] dark:bg-[#1C1B1B] h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-black text-[#D1FD1F] uppercase font-lexend">The Kinetic Authority</h1>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.2em]">Performance Hub</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-zinc-400 font-medium hover:text-white flex items-center px-6 py-3 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Dashboard</span>
+</a>
+<a class="text-zinc-400 font-medium hover:text-white flex items-center px-6 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Staff</span>
+</a>
+<a class="text-zinc-400 font-medium hover:text-white flex items-center px-6 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">fitness_center</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Trainers</span>
+</a>
+<a class="text-[#D1FD1F] border-l-4 border-[#D1FD1F] bg-[#2A2A2A] font-bold flex items-center px-6 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Trainees</span>
+</a>
+<a class="text-zinc-400 font-medium hover:text-white flex items-center px-6 py-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Inventory</span>
+</a>
+<a class="text-zinc-400 font-medium hover:text-white flex items-center px-6 py-3 transition-colors duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-xs">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-8">
+<button class="w-full py-3 bg-primary-fixed text-on-primary-fixed rounded-lg font-lexend font-black uppercase text-xs tracking-tighter active:scale-95 transition-transform">
+                New Entry
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4 ml-64 max-w-[calc(100%-16rem)] docked full-width top-0 sticky z-40 border-b-0">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">search</span>
+<input class="bg-surface-container-high border-none rounded-lg pl-10 pr-4 py-2 text-xs font-lexend focus:ring-1 focus:ring-[#D1FD1F] w-64 placeholder:text-zinc-600" placeholder="SEARCH TRAINEES..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="font-lexend text-sm font-semibold uppercase text-zinc-400 hover:text-white transition-all" href="#">Schedules</a>
+<a class="font-lexend text-sm font-semibold uppercase text-zinc-400 hover:text-white transition-all" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-zinc-400 hover:text-[#D1FD1F] transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-zinc-400 hover:text-[#D1FD1F] transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-fixed/20">
+<img alt="Trainer Profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional fitness trainer with a confident expression in a dimly lit high-end gym environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCntXZjntR0is3_CLOevYmNoW_fXZA7gnxU4jLHiIwkaCLrKfoDlNqs5tWotYDYoq8lDmFbd_W-AE7-qi0-sxWWE6WWZS_kyIhwLMKwgF1A0D01QzsRDD38Qii453qGUZETmUICKA7aGBwT52Wn_tabijXYumdek-ERLWH0PJR-WPTAyqDOf8ymI_VNQCVe4TB_ysaYhRt4KPnxYVuYhuerY3a4KAxQfo0VQcFOEiB-DQPx7eTASfusz0WSR6GxDA-SB1sI4zgnMbo"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<!-- Header Section -->
+<section class="mb-12 relative">
+<div class="absolute -top-12 -left-8 opacity-5 select-none pointer-events-none">
+<h1 class="font-lexend font-black text-[12rem] leading-none uppercase tracking-tighter">MARCUS</h1>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 relative z-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed text-[10px] font-black uppercase tracking-widest rounded-sm">Elite Performance Plan</span>
+<span class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest">Active Member since 2023</span>
+</div>
+<h2 class="text-7xl font-lexend font-extrabold tracking-tighter uppercase leading-none">Marcus <br/><span class="text-primary-fixed">Aurelius</span></h2>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="text-zinc-500 font-lexend font-bold uppercase text-[10px] tracking-widest">Primary Objective</span>
+<div class="bg-surface-container-high px-6 py-3 rounded-lg flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed">fitness_center</span>
+<span class="font-lexend font-black text-2xl uppercase tracking-tighter">Hypertrophy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Stats & Compliance -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- InBody Statistics Hub -->
+<div class="md:col-span-8 bg-surface-container-low rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 flex justify-between items-center border-b border-white/5">
+<h3 class="font-lexend font-black uppercase text-sm tracking-widest">InBody Statistics Hub</h3>
+<span class="text-[10px] text-zinc-500 uppercase font-bold">Last Scan: Oct 24, 2023</span>
+</div>
+<div class="p-8 flex-1 grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Weight -->
+<div class="flex flex-col justify-between">
+<div>
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Total Weight</p>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-lexend font-black">94.2</span>
+<span class="text-xl font-lexend font-bold text-zinc-500">kg</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="text-xs font-bold font-lexend">-1.4kg vs Prev</span>
+</div>
+</div>
+<!-- Body Fat -->
+<div class="flex flex-col justify-between">
+<div>
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Body Fat</p>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-lexend font-black">12.4</span>
+<span class="text-xl font-lexend font-bold text-zinc-500">%</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span class="text-xs font-bold font-lexend">-0.8% vs Prev</span>
+</div>
+</div>
+<!-- Muscle Mass -->
+<div class="flex flex-col justify-between">
+<div>
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Muscle Mass</p>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-lexend font-black">48.1</span>
+<span class="text-xl font-lexend font-bold text-zinc-500">kg</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs font-bold font-lexend">+0.5kg vs Prev</span>
+</div>
+</div>
+</div>
+<!-- Mini Progress Visualization -->
+<div class="px-8 pb-8 flex items-end gap-1 h-20">
+<div class="flex-1 bg-surface-container-high h-4 rounded-sm"></div>
+<div class="flex-1 bg-surface-container-high h-6 rounded-sm"></div>
+<div class="flex-1 bg-surface-container-high h-10 rounded-sm"></div>
+<div class="flex-1 bg-surface-container-high h-8 rounded-sm"></div>
+<div class="flex-1 bg-surface-container-high h-12 rounded-sm"></div>
+<div class="flex-1 bg-primary-fixed h-16 rounded-sm"></div>
+</div>
+</div>
+<!-- Weekly Progress Summary -->
+<div class="md:col-span-4 space-y-6">
+<!-- Compliance Metric Hero -->
+<div class="bg-surface-container-high rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary-fixed/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-4">Weekly Compliance</p>
+<div class="flex justify-between items-end">
+<span class="text-6xl font-lexend font-black leading-none">92%</span>
+<div class="flex flex-col items-end">
+<span class="text-primary-fixed font-black text-xs uppercase">+4%</span>
+<span class="text-[10px] text-zinc-600 uppercase font-bold">Week over Week</span>
+</div>
+</div>
+</div>
+<!-- Secondary Data Streams -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Calories</p>
+<p class="font-lexend font-black text-xl">3,250 <span class="text-[10px] text-zinc-500">/ 3,400</span></p>
+<div class="w-full bg-surface-container-highest h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[95%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Hours Trained</p>
+<p class="font-lexend font-black text-xl">8.5 <span class="text-[10px] text-zinc-500">HRS</span></p>
+<div class="w-full bg-surface-container-highest h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full w-[80%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Daily Plan & Tracker -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-8">
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<!-- Tab Header -->
+<div class="flex bg-surface-container-lowest">
+<button class="flex-1 py-4 font-lexend font-black uppercase text-xs tracking-widest text-primary-fixed border-b-2 border-primary-fixed bg-surface-container-low transition-all">Diet</button>
+<button class="flex-1 py-4 font-lexend font-black uppercase text-xs tracking-widest text-zinc-500 hover:text-white transition-all">Training</button>
+<button class="flex-1 py-4 font-lexend font-black uppercase text-xs tracking-widest text-zinc-500 hover:text-white transition-all">Supplements</button>
+</div>
+<!-- Diet Content -->
+<div class="p-8">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-lexend font-extrabold text-2xl uppercase tracking-tighter">Meal Plan <span class="text-primary-fixed text-sm align-top ml-2">PHASE: BULK</span></h4>
+<button class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary-fixed hover:underline">
+<span class="material-symbols-outlined text-sm">edit</span> Customize Plan
+                            </button>
+</div>
+<div class="space-y-4">
+<!-- Meal Item -->
+<div class="flex items-center gap-6 p-4 bg-surface-container-high rounded-lg group hover:bg-surface-container-highest transition-colors">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-zinc-800">
+<img alt="Breakfast" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="Overhead shot of a protein-rich breakfast with scrambled eggs, avocado, and whole grain toast on a dark plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtMO6FJVFr250A4KhOHZuc848Vtk-RN8czaIoxyaC1aijmtTWkGtTyGrcOKKOsy1JLDyWkQGdL7KcUSoMZS-qk9oyHucgyRc__pzoi7sTuvk07W91__43RFfCwefUKCiMZa99Vfb6T8eSROfZ_v2ozYSf9dxe6Vj9_Vlj8V9pMIckjI9oHN0Cv41QXiEO7Pm_0SDvfZsrGGVr-3U35vbllOkVgvoZuxqIWmkBVcZoUd43NXflMNzv9v01ENbCfnWcFw7wJ1LwVCbQ"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h5 class="font-lexend font-bold text-sm uppercase tracking-tight">Breakfast: Power Start</h5>
+<span class="text-[10px] text-zinc-500 font-bold">07:30 AM</span>
+</div>
+<p class="text-xs text-zinc-400">6 Egg Whites, 100g Oats, Blueberries, Almond Butter</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-zinc-600 hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined text-lg">swap_horiz</span></button>
+<input checked="" class="w-6 h-6 rounded bg-surface-container-highest border-none text-primary-fixed focus:ring-primary-fixed ring-offset-background" type="checkbox"/>
+</div>
+</div>
+<!-- Meal Item -->
+<div class="flex items-center gap-6 p-4 bg-surface-container-high rounded-lg group hover:bg-surface-container-highest transition-colors">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-zinc-800">
+<img alt="Pre-workout" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="High-protein pre-workout meal with grilled chicken breast and brown rice in a minimalist container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPiFo8jNIRqhSb7Q7KBKgmsqV6SPEstmwYQJKKkFMCmf_bkneqM7H3QMRzGlYaq3MKOkncntCqbaMpmyMfqdQh5koKh_14H-VAMdm8eHIqKKzCjXTvYS2jiMIoYpQ2RzYcEmJKQ4FXIgpqfekQZ6vG7uczRkIzd8yOHO-4-chg2xgz1I7qkHYBHylXr9mWeYFyfSbfYYeVLur4q6p3RO2uupmKY3FtuMpFYE1Og1PUZ551gWD9QhWYihuzepoHoZjLCZ3p8cqZ8gg"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h5 class="font-lexend font-bold text-sm uppercase tracking-tight">Pre-Workout Fuel</h5>
+<span class="text-[10px] text-zinc-500 font-bold">11:00 AM</span>
+</div>
+<p class="text-xs text-zinc-400">150g Chicken Breast, 200g Jasmine Rice, Asparagus</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-zinc-600 hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined text-lg">swap_horiz</span></button>
+<input class="w-6 h-6 rounded bg-surface-container-highest border-none text-primary-fixed focus:ring-primary-fixed ring-offset-background" type="checkbox"/>
+</div>
+</div>
+<!-- Meal Item -->
+<div class="flex items-center gap-6 p-4 bg-surface-container-high rounded-lg group hover:bg-surface-container-highest transition-colors opacity-60">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-zinc-800">
+<img alt="Lunch" class="w-full h-full object-cover grayscale" data-alt="Healthy lunch bowl with salmon, quinoa, and vibrant vegetables on a textured dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-hctQbaIo77Ub8d3RFcfJ-d5Cwz4ZSe5471uTDTFT6nzBpZMlA3Yp2nOt99AS6mMLRQ526CbhgAO6va1agkcmRZE7BEOiQW3R34U9Nh6-6lSUu9cYBiynymKE64swYGuXFL5FeRyqt8qoJfwVhj23Lr9Zy_cjOTD2LCa4KnE1Op5L6v6zZVbM6Rh7OiXBVdKZ_anGWcX14hlf4izRmPnsJVwu2DD_GnLHq0PFWxzJdk9Zjj7m_c0xa7UHyZDyNR0iuwGq85NsU10"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h5 class="font-lexend font-bold text-sm uppercase tracking-tight">Post-Workout Lunch</h5>
+<span class="text-[10px] text-zinc-500 font-bold">02:00 PM</span>
+</div>
+<p class="text-xs text-zinc-400">200g Lean Beef, Large Sweet Potato, Mixed Greens</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-zinc-600 hover:text-primary-fixed transition-colors"><span class="material-symbols-outlined text-lg">swap_horiz</span></button>
+<input class="w-6 h-6 rounded bg-surface-container-highest border-none text-zinc-700" disabled="" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Feed & Supplements -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Supplements Quick List -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h4 class="font-lexend font-black uppercase text-xs tracking-widest mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-sm">pill</span> Supplement Stack
+                    </h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Omega-3 Fish Oil</span>
+<span class="text-[10px] text-zinc-500 font-bold uppercase">2x Capsules - Morning</span>
+</div>
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Creatine Monohydrate</span>
+<span class="text-[10px] text-zinc-500 font-bold uppercase">5g - Pre-workout</span>
+</div>
+<span class="material-symbols-outlined text-zinc-700">radio_button_unchecked</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Elite Multivitamin</span>
+<span class="text-[10px] text-zinc-500 font-bold uppercase">1x Tablet - Lunch</span>
+</div>
+<span class="material-symbols-outlined text-zinc-700">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<!-- Activity Feed / Trainer Notes -->
+<div class="bg-surface-container-low rounded-xl flex flex-col h-[400px]">
+<div class="p-6 border-b border-white/5 flex justify-between items-center">
+<h4 class="font-lexend font-black uppercase text-xs tracking-widest">Performance Feed</h4>
+<button class="text-primary-fixed"><span class="material-symbols-outlined text-lg">add_comment</span></button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs text-zinc-400">person</span>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold font-lexend">MARCUS A.</p>
+<p class="text-xs text-zinc-400 leading-relaxed bg-surface-container-high p-3 rounded-lg rounded-tl-none">"Leg session felt explosive today. Increased squat by 2.5kg. Knees feeling 100%."</p>
+<p class="text-[9px] text-zinc-600 font-bold uppercase">Today, 10:45 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-fixed/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs text-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-bold font-lexend text-primary-fixed">TRAINER ALEX</p>
+<p class="text-xs text-on-surface leading-relaxed bg-[#2A2A2A] p-3 rounded-lg rounded-tl-none border-l-2 border-primary-fixed">"Great work on the volume increase. Let's aim to maintain this intensity for the rest of the week. Adjusting carb intake for tomorrow's recovery."</p>
+<p class="text-[9px] text-zinc-600 font-bold uppercase">Today, 11:30 AM</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-highest">
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-lg text-xs py-3 pl-4 pr-10 focus:ring-1 focus:ring-primary-fixed placeholder:text-zinc-600" placeholder="Add a log or note..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary-fixed"><span class="material-symbols-outlined text-sm">send</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB for Transactional Actions (Suppressed on details but keeping here for "New Log" if needed) -->
+<!-- Suppressed per instructions: "You MUST suppress the FAB on Settings, Profile, Details, and Transactional screens." -->
+</body></html>

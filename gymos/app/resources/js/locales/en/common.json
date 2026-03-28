@@ -1,0 +1,92 @@
+{
+    "app": {
+        "name": "GymOS",
+        "tagline": "Gym Remote Management Platform"
+    },
+    "nav": {
+        "dashboard": "Dashboard",
+        "checkin": "Check-In",
+        "members": "Members",
+        "staff": "Staff",
+        "trainers": "Trainers",
+        "packages": "Packages",
+        "classes": "Classes",
+        "inventory": "Inventory",
+        "crm": "CRM & Leads",
+        "loyalty": "Loyalty",
+        "waivers": "Waivers",
+        "goals": "Goals",
+        "reports": "Reports",
+        "settings": "Settings",
+        "notifications": "Notifications"
+    },
+    "auth": {
+        "login": "Sign In",
+        "logout": "Sign Out",
+        "email": "Email Address",
+        "password": "Password",
+        "remember_me": "Remember me",
+        "forgot_password": "Forgot password?",
+        "login_title": "Sign in to your account",
+        "login_subtitle": "Welcome back to GymOS"
+    },
+    "common": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "create": "Create",
+        "search": "Search",
+        "filter": "Filter",
+        "export": "Export",
+        "import": "Import",
+        "actions": "Actions",
+        "status": "Status",
+        "active": "Active",
+        "inactive": "Inactive",
+        "loading": "Loading...",
+        "no_data": "No data available",
+        "confirm_delete": "Are you sure you want to delete this?",
+        "yes": "Yes",
+        "no": "No",
+        "back": "Back",
+        "next": "Next",
+        "previous": "Previous",
+        "showing": "Showing",
+        "of": "of",
+        "results": "results",
+        "all_branches": "All Branches",
+        "select_branch": "Select Branch",
+        "new_entry": "New Entry"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "live_checkins": "Live Check-Ins Today",
+        "active_members": "Active Memberships",
+        "expiring_soon": "Expiring This Week",
+        "revenue_today": "Revenue Today",
+        "new_enrollments": "New Enrollments Today",
+        "staff_on_shift": "Staff On Shift",
+        "lead_pipeline": "Lead Pipeline",
+        "classes_today": "Classes Today",
+        "currently_in_gym": "Currently In Gym",
+        "frozen_subs": "Frozen Subscriptions",
+        "stock_alerts": "Stock Alerts",
+        "unsigned_waivers": "Unsigned Waivers"
+    },
+    "roles": {
+        "super-admin": "Super Admin",
+        "branch-manager": "Branch Manager",
+        "receptionist": "Receptionist",
+        "personal-trainer": "Personal Trainer",
+        "trainee": "Member",
+        "gate-scanner": "Gate Scanner",
+        "it-admin": "IT Admin"
+    },
+    "tiers": {
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "platinum": "Platinum"
+    }
+}

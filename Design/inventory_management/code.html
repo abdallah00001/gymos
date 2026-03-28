@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory | The Kinetic Authority</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#131313",
+              "on-tertiary": "#5f1500",
+              "error-container": "#93000a",
+              "surface-container-low": "#1c1b1b",
+              "secondary": "#b9c7e0",
+              "primary": "#ffffff",
+              "secondary-fixed": "#d5e3fd",
+              "secondary-container": "#3c4a5e",
+              "on-secondary": "#233144",
+              "primary-fixed": "#c8f308",
+              "on-tertiary-fixed": "#3b0900",
+              "secondary-fixed-dim": "#b9c7e0",
+              "surface-container-highest": "#353534",
+              "surface-tint": "#afd500",
+              "on-secondary-fixed": "#0d1c2f",
+              "surface-container-lowest": "#0e0e0e",
+              "error": "#ffb4ab",
+              "on-background": "#e5e2e1",
+              "on-tertiary-fixed-variant": "#862200",
+              "inverse-on-surface": "#313030",
+              "primary-fixed-dim": "#afd500",
+              "inverse-primary": "#526600",
+              "on-error": "#690005",
+              "surface-container-high": "#2a2a2a",
+              "tertiary-fixed-dim": "#ffb5a0",
+              "tertiary-container": "#ffdbd1",
+              "surface-variant": "#353534",
+              "on-secondary-container": "#abb9d2",
+              "on-error-container": "#ffdad6",
+              "inverse-surface": "#e5e2e1",
+              "tertiary-fixed": "#ffdbd1",
+              "on-surface-variant": "#c5c9ad",
+              "on-primary-fixed": "#171e00",
+              "surface-bright": "#393939",
+              "on-primary-fixed-variant": "#3d4c00",
+              "surface-container": "#201f1f",
+              "on-surface": "#e5e2e1",
+              "primary-container": "#c8f308",
+              "outline": "#8f9379",
+              "on-primary-container": "#576c00",
+              "background": "#131313",
+              "surface": "#131313",
+              "on-tertiary-container": "#ba3200",
+              "on-secondary-fixed-variant": "#3a485c",
+              "outline-variant": "#444933",
+              "on-primary": "#293500",
+              "tertiary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #131313;
+        color: #e5e2e1;
+      }
+      .brutal-shadow {
+        box-shadow: 10px 10px 0px 0px rgba(200, 243, 8, 0.1);
+      }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Authority: JSON Component) -->
+<nav class="hidden md:flex flex-col h-screen w-64 left-0 top-0 fixed bg-[#1C1B1B] py-8 z-50">
+<div class="px-6 mb-12">
+<h1 class="text-xl font-black text-[#C8F308] font-headline">Kinetic Authority</h1>
+<p class="text-[10px] tracking-[0.2em] text-zinc-500 font-medium uppercase mt-1">Admin Portal</p>
+</div>
+<div class="flex-1 flex flex-col space-y-1">
+<!-- Dashboard Tab -->
+<a class="flex items-center px-6 py-3 space-x-4 text-zinc-500 hover:text-[#C8F308] hover:bg-[#2A2A2A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-zinc-500 hover:text-[#C8F308] hover:bg-[#2A2A2A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Staff</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-zinc-500 hover:text-[#C8F308] hover:bg-[#2A2A2A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Trainers</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-zinc-500 hover:text-[#C8F308] hover:bg-[#2A2A2A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Trainees</span>
+</a>
+<!-- Active Navigation (Inventory) -->
+<a class="flex items-center px-6 py-3 space-x-4 text-[#131313] bg-[#C8F308] rounded-r-full mr-4 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Inventory</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-zinc-500 hover:text-[#C8F308] hover:bg-[#2A2A2A] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label text-sm font-medium uppercase tracking-widest">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full bg-surface-container-high py-4 rounded-lg text-primary-fixed text-xs font-bold uppercase tracking-tighter hover:bg-surface-container-highest transition-colors">
+                Restock Alert
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar (Authority: JSON Component) -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-[#131313] sticky top-0 z-40">
+<div class="flex items-center space-x-8">
+<span class="text-2xl font-black tracking-tighter text-[#C8F308] uppercase font-headline">The Kinetic Authority</span>
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full space-x-2">
+<span class="material-symbols-outlined text-zinc-500 text-sm">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 placeholder-zinc-600 text-on-surface w-64" placeholder="Quick Search SKU..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex space-x-4 text-zinc-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#C8F308]">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#C8F308]">history_edu</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional fitness facility manager in athletic wear with serious determined expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyPNgnh_dDpTZIsLJ0_LuLmXhI6zN0jl6VKZW_0UoGlz5qL64pHPBH73eUHILS9OPxg9H2wj3tIt3aQR70F-s_0pekCy0ptSVPaUEppb6CFqA-JqsBs8hLSb6Iqees4SFikUzf4IUzp1G1FRYV3nB7k2NhqgHQI_vjjUUJ6uR0fDyRRVGmpdFnxvqxq-Yz-CV6zlmGReCmgWomcXqKfNaYamqYMxvv7cIkcN2B-NRIyKuExvhsis4TgsqNm3HTZgCe4as4xwv__Uw"/>
+</div>
+</div>
+</header>
+<div class="p-6 lg:p-12 space-y-12 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-primary-fixed text-xs font-black tracking-[0.3em] uppercase mb-2 block">Warehouse &amp; Supply</span>
+<h2 class="text-5xl md:text-7xl font-black font-headline tracking-tighter uppercase leading-none">Inventory<br/>Command</h2>
+</div>
+<button class="bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed px-8 py-5 rounded-md font-black uppercase text-sm tracking-widest transition-transform active:scale-95 shadow-lg shadow-primary-fixed/20 flex items-center space-x-3">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Create Purchase Order</span>
+</button>
+</div>
+<!-- Metric Hero Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Stock Value -->
+<div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden border-l-4 border-primary-fixed">
+<div class="relative z-10">
+<p class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-4">Total Stock Value</p>
+<h3 class="text-5xl font-black font-headline text-on-surface">$42,850.22</h3>
+<div class="mt-4 flex items-center text-primary-fixed text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+<span>+12.4% FROM LAST MONTH</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 text-primary-fixed">
+<span class="material-symbols-outlined text-9xl" style="font-variation-settings: 'wght' 700;">payments</span>
+</div>
+</div>
+<!-- Monthly Revenue -->
+<div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden border-l-4 border-zinc-700">
+<div class="relative z-10">
+<p class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-4">Monthly Sales Revenue</p>
+<h3 class="text-5xl font-black font-headline text-on-surface">$12,412.00</h3>
+<div class="mt-4 flex items-center text-zinc-500 text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">schedule</span>
+<span>24 DAYS REMAINING</span>
+</div>
+</div>
+</div>
+<!-- Restock Alerts -->
+<div class="bg-surface-container-low p-8 rounded-xl relative overflow-hidden border-l-4 border-tertiary-fixed-dim">
+<div class="relative z-10">
+<p class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-4">Active Restock Alerts</p>
+<h3 class="text-5xl font-black font-headline text-tertiary-fixed-dim">08</h3>
+<div class="mt-4 flex items-center text-tertiary-fixed-dim text-xs font-bold">
+<span class="material-symbols-outlined text-sm mr-1">warning</span>
+<span>3 CRITICAL THRESHOLDS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Grid: Inventory + Sidebar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Main Inventory Management -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Category Filter -->
+<div class="flex items-center space-x-2 bg-surface-container-low p-1.5 rounded-lg inline-flex">
+<button class="px-6 py-2.5 rounded-md bg-primary-fixed text-on-primary-fixed text-xs font-black uppercase tracking-widest transition-all">All Items</button>
+<button class="px-6 py-2.5 rounded-md text-zinc-400 hover:text-white text-xs font-black uppercase tracking-widest transition-all">Drinks</button>
+<button class="px-6 py-2.5 rounded-md text-zinc-400 hover:text-white text-xs font-black uppercase tracking-widest transition-all">Supplements</button>
+<button class="px-6 py-2.5 rounded-md text-zinc-400 hover:text-white text-xs font-black uppercase tracking-widest transition-all">Meals</button>
+</div>
+<!-- Inventory Table (No-Line Rule) -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="grid grid-cols-12 gap-4 px-8 py-6 bg-surface-container-high text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
+<div class="col-span-4">Item Details</div>
+<div class="col-span-2">SKU</div>
+<div class="col-span-3">Stock Level</div>
+<div class="col-span-2 text-right">Price</div>
+<div class="col-span-1"></div>
+</div>
+<div class="divide-y divide-zinc-800/0"> <!-- Custom Divide Control via Spacing -->
+<!-- Item Row: Critical -->
+<div class="grid grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-surface-container-high transition-colors group">
+<div class="col-span-4 flex items-center space-x-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">vital_signs</span>
+</div>
+<div>
+<p class="font-bold text-sm">Whey Isolate - Vanilla</p>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Supplements</p>
+</div>
+</div>
+<div class="col-span-2 text-xs font-mono text-zinc-500">KNT-SUP-001</div>
+<div class="col-span-3">
+<div class="flex items-center space-x-3 mb-1.5">
+<span class="text-xs font-black text-tertiary-fixed-dim uppercase">Critical: 4 / 50</span>
+</div>
+<div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim" style="width: 8%"></div>
+</div>
+</div>
+<div class="col-span-2 text-right font-black font-headline text-on-surface">$54.99</div>
+<div class="col-span-1 text-right">
+<button class="material-symbols-outlined text-zinc-600 group-hover:text-primary-fixed">more_vert</button>
+</div>
+</div>
+<!-- Item Row: Low -->
+<div class="grid grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-surface-container-high transition-colors group">
+<div class="col-span-4 flex items-center space-x-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">local_drink</span>
+</div>
+<div>
+<p class="font-bold text-sm">BCAA Drink - Lemon</p>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Drinks</p>
+</div>
+</div>
+<div class="col-span-2 text-xs font-mono text-zinc-500">KNT-DRK-042</div>
+<div class="col-span-3">
+<div class="flex items-center space-x-3 mb-1.5">
+<span class="text-xs font-black text-primary-fixed uppercase">Low: 12 / 100</span>
+</div>
+<div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed" style="width: 12%"></div>
+</div>
+</div>
+<div class="col-span-2 text-right font-black font-headline text-on-surface">$4.50</div>
+<div class="col-span-1 text-right">
+<button class="material-symbols-outlined text-zinc-600 group-hover:text-primary-fixed">more_vert</button>
+</div>
+</div>
+<!-- Item Row: Healthy -->
+<div class="grid grid-cols-12 gap-4 px-8 py-6 items-center hover:bg-surface-container-high transition-colors group">
+<div class="col-span-4 flex items-center space-x-4">
+<div class="w-12 h-12 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-zinc-400">restaurant</span>
+</div>
+<div>
+<p class="font-bold text-sm">Post-Workout Meal (Chicken)</p>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Meals</p>
+</div>
+</div>
+<div class="col-span-2 text-xs font-mono text-zinc-500">KNT-MEL-012</div>
+<div class="col-span-3">
+<div class="flex items-center space-x-3 mb-1.5">
+<span class="text-xs font-black text-zinc-500 uppercase">Healthy: 84 / 100</span>
+</div>
+<div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-zinc-400" style="width: 84%"></div>
+</div>
+</div>
+<div class="col-span-2 text-right font-black font-headline text-on-surface">$14.00</div>
+<div class="col-span-1 text-right">
+<button class="material-symbols-outlined text-zinc-600 group-hover:text-primary-fixed">more_vert</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Sales Sidebar -->
+<aside class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h4 class="font-headline font-black text-xl uppercase tracking-tighter mb-8 flex items-center justify-between">
+                            Recent Sales
+                            <span class="material-symbols-outlined text-primary-fixed">receipt_long</span>
+</h4>
+<div class="space-y-8">
+<!-- Sale Item -->
+<div class="flex space-x-4 group">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-zinc-800">
+<img class="w-full h-full object-cover" data-alt="close-up of a smiling young woman athlete with braided hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm41GTk5U9JTzTgPVNYxM9g83bj0tmhWmtOr3GuvJUUzEJfF3v9FEGea7Ymqu_eoC5_czKfJFpjUJ9-Y-RFU8dOmlOJg18QQPmvQyxRnkXNZbzv0upipUcP-plVSn4Q1OuMgqC13lelL31cdc2EEv_sbn7sBk9kBaLqKRbgQpuyFiVxIwzR3mWb7NRG77UNpF319baIWMad2uAgDHcZJntueM6bjP-iyurNt5L3CjK6mIteGujzbiMXrv92qhvsjkreN38qKKwR18"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold">Selina Kyle</p>
+<p class="text-[10px] text-zinc-600 font-mono">2m ago</p>
+</div>
+<p class="text-xs text-zinc-500 mt-1">Purchased <span class="text-on-surface">1x Casein Protein</span></p>
+<p class="text-primary-fixed text-xs font-black mt-2">$59.00</p>
+</div>
+</div>
+<div class="flex space-x-4 group">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-zinc-800">
+<img class="w-full h-full object-cover" data-alt="headshot of a muscular male gym member with a short beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4lnP3LFIftC6FH9XY72I9I5G_iMRWddGlkIkXrBLCnHzm0UGZFkcIZq2rTWTZkjkOezsJDyhs-pGnbeD0nMBWP8XZolkA4UEafUkWUjtuaLuMd2kCjaTy_OUtAl8b6ZiHpXPYr0ApoRgbNcuL_itE20GCJdfSC1nA0-49l2DgQKaARdH0cQiTYzJEmkY9wCF5Z5dW3nnFUUTZr_bOa6QvH0vR_dmq5c92x3VHzV85UITRvTV_k569APJUBaJCFWF7hHuGXEyFjyw"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold">Marcus Aurelius</p>
+<p class="text-[10px] text-zinc-600 font-mono">15m ago</p>
+</div>
+<p class="text-xs text-zinc-500 mt-1">Purchased <span class="text-on-surface">2x Pre-Workout Shot</span></p>
+<p class="text-primary-fixed text-xs font-black mt-2">$12.00</p>
+</div>
+</div>
+<div class="flex space-x-4 group">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-zinc-800">
+<img class="w-full h-full object-cover" data-alt="professional woman in gym attire looking at her smartwatch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-jt5FyadB9GsfSufRbGtaTHXslqXrb83jYk9PWfQUvTG8iDMxUR1CEgSx5lv_3xfxDZuRtbo5zFWeVf6NpIJoo7vEwRwMv1ZnAQm8TQnl9m4o5V8hRXl-jDAYNhMABgmIzKkmm16hytMX0cAZFxL9e41Oa5Q5ZTXXN8QFbIvB_vBUCLwQdBzzIcULUaEJGGtaZTemFZ-focwkRLd8UvObcqsss2dpmuw5j1GzcaeB05_YURC0Kvn8bcTmmZtnLtEC3yNIz6SdCsU"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-sm font-bold">Diana Prince</p>
+<p class="text-[10px] text-zinc-600 font-mono">42m ago</p>
+</div>
+<p class="text-xs text-zinc-500 mt-1">Purchased <span class="text-on-surface">1x Protein Shaker Pro</span></p>
+<p class="text-primary-fixed text-xs font-black mt-2">$24.50</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-4 border-2 border-zinc-800 hover:border-primary-fixed text-zinc-500 hover:text-primary-fixed transition-all text-xs font-black uppercase tracking-widest rounded-lg">
+                            View Full History
+                        </button>
+</div>
+<!-- Quick Restock Widget -->
+<div class="bg-surface-container-high p-8 rounded-xl border-t-4 border-primary-fixed">
+<h4 class="font-headline font-black text-xl uppercase tracking-tighter mb-4 text-primary-fixed">Quick Restock</h4>
+<p class="text-xs text-zinc-400 mb-6">Automated order generation for items below safety threshold.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex justify-between items-center text-xs">
+<span class="text-on-surface">Whey Isolate (50 units)</span>
+<span class="font-mono text-primary-fixed">$2,100</span>
+</li>
+<li class="flex justify-between items-center text-xs">
+<span class="text-on-surface">Creatine Pure (20 units)</span>
+<span class="font-mono text-primary-fixed">$840</span>
+</li>
+</ul>
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-4 rounded-md font-black uppercase text-xs tracking-[0.2em]">Confirm Purchase</button>
+</div>
+</aside>
+</div>
+</div>
+<!-- Footer / Signature -->
+<footer class="p-12 mt-12 border-t border-zinc-800 opacity-20">
+<h2 class="text-9xl font-black font-headline tracking-tighter uppercase text-zinc-500 whitespace-nowrap">KINETIC</h2>
+</footer>
+</main>
+<!-- FAB (Suppressed as per rules for Details/Focused pages, but kept if user intent is Dashboard-heavy) -->
+<!-- SUPPRESSED -->
+</body></html>

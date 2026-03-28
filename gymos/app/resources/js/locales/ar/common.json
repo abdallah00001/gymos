@@ -1,0 +1,92 @@
+{
+    "app": {
+        "name": "جيم أو إس",
+        "tagline": "منصة إدارة الجيم عن بُعد"
+    },
+    "nav": {
+        "dashboard": "لوحة التحكم",
+        "checkin": "تسجيل الدخول",
+        "members": "الأعضاء",
+        "staff": "الموظفين",
+        "trainers": "المدربين",
+        "packages": "الباقات",
+        "classes": "الحصص",
+        "inventory": "المخزون",
+        "crm": "إدارة العملاء",
+        "loyalty": "الولاء",
+        "waivers": "الإقرارات",
+        "goals": "الأهداف",
+        "reports": "التقارير",
+        "settings": "الإعدادات",
+        "notifications": "الإشعارات"
+    },
+    "auth": {
+        "login": "تسجيل الدخول",
+        "logout": "تسجيل الخروج",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "remember_me": "تذكرني",
+        "forgot_password": "نسيت كلمة المرور؟",
+        "login_title": "سجّل دخولك إلى حسابك",
+        "login_subtitle": "مرحباً بعودتك إلى جيم أو إس"
+    },
+    "common": {
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "delete": "حذف",
+        "edit": "تعديل",
+        "create": "إنشاء",
+        "search": "بحث",
+        "filter": "تصفية",
+        "export": "تصدير",
+        "import": "استيراد",
+        "actions": "إجراءات",
+        "status": "الحالة",
+        "active": "نشط",
+        "inactive": "غير نشط",
+        "loading": "جاري التحميل...",
+        "no_data": "لا توجد بيانات",
+        "confirm_delete": "هل أنت متأكد من الحذف؟",
+        "yes": "نعم",
+        "no": "لا",
+        "back": "رجوع",
+        "next": "التالي",
+        "previous": "السابق",
+        "showing": "عرض",
+        "of": "من",
+        "results": "نتائج",
+        "all_branches": "جميع الفروع",
+        "select_branch": "اختر الفرع",
+        "new_entry": "إدخال جديد"
+    },
+    "dashboard": {
+        "title": "لوحة التحكم",
+        "live_checkins": "تسجيلات الدخول اليوم",
+        "active_members": "العضويات النشطة",
+        "expiring_soon": "تنتهي هذا الأسبوع",
+        "revenue_today": "إيرادات اليوم",
+        "new_enrollments": "التسجيلات الجديدة اليوم",
+        "staff_on_shift": "الموظفون في المناوبة",
+        "lead_pipeline": "مسار العملاء المحتملين",
+        "classes_today": "حصص اليوم",
+        "currently_in_gym": "المتواجدون حالياً",
+        "frozen_subs": "العضويات المجمّدة",
+        "stock_alerts": "تنبيهات المخزون",
+        "unsigned_waivers": "إقرارات غير موقّعة"
+    },
+    "roles": {
+        "super-admin": "المدير العام",
+        "branch-manager": "مدير الفرع",
+        "receptionist": "موظف الاستقبال",
+        "personal-trainer": "مدرب شخصي",
+        "trainee": "عضو",
+        "gate-scanner": "ماسح البوابة",
+        "it-admin": "مسؤول النظام"
+    },
+    "tiers": {
+        "bronze": "برونزي",
+        "silver": "فضي",
+        "gold": "ذهبي",
+        "platinum": "بلاتيني"
+    }
+}

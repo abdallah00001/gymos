@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Subscription Command | The Kinetic Authority</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#293500",
+                        "secondary-fixed": "#d5e3fd",
+                        "outline-variant": "#444933",
+                        "inverse-primary": "#526600",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "primary-fixed": "#c8f308",
+                        "surface-container-highest": "#353534",
+                        "on-secondary": "#233144",
+                        "error-container": "#93000a",
+                        "surface-variant": "#353534",
+                        "on-tertiary-fixed": "#3b0900",
+                        "on-error": "#690005",
+                        "surface-tint": "#afd500",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary": "#ffffff",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary-container": "#576c00",
+                        "on-secondary-container": "#abb9d2",
+                        "surface-bright": "#393939",
+                        "primary-container": "#c8f308",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "tertiary-container": "#ffdbd1",
+                        "on-tertiary": "#5f1500",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-container": "#ba3200",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#afd500",
+                        "secondary-container": "#3c4a5e",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#c5c9ad",
+                        "on-primary-fixed-variant": "#3d4c00",
+                        "secondary": "#b9c7e0",
+                        "background": "#131313",
+                        "on-tertiary-fixed-variant": "#862200",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed": "#171e00",
+                        "on-background": "#e5e2e1",
+                        "primary": "#ffffff",
+                        "outline": "#8f9379",
+                        "inverse-on-surface": "#313030"
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-glass {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .metric-wash {
+            background: linear-gradient(135deg, rgba(200, 243, 8, 0.05) 0%, rgba(200, 243, 8, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex flex-col h-screen w-64 left-0 top-0 fixed bg-[#1C1B1B] border-r border-zinc-800/20 z-50">
+<div class="p-8">
+<h1 class="text-[#C8F308] font-black font-headline text-xl uppercase tracking-tighter">Kinetic Admin</h1>
+<p class="font-lexend uppercase text-[10px] font-bold tracking-widest text-zinc-500 mt-1">System Authority</p>
+</div>
+<nav class="flex-1 px-0 py-4">
+<a class="flex items-center gap-3 px-6 py-4 text-zinc-500 hover:text-zinc-200 hover:bg-[#2A2A2A] transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#C8F308]">dashboard</span>
+<span class="font-lexend uppercase text-xs font-bold tracking-widest">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-[#C8F308] bg-[#2A2A2A] border-r-4 border-[#C8F308] group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-lexend uppercase text-xs font-bold tracking-widest">Package Manager</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-zinc-500 hover:text-zinc-200 hover:bg-[#2A2A2A] transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#C8F308]">confirmation_number</span>
+<span class="font-lexend uppercase text-xs font-bold tracking-widest">Promo Codes</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-zinc-500 hover:text-zinc-200 hover:bg-[#2A2A2A] transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#C8F308]">ac_unit</span>
+<span class="font-lexend uppercase text-xs font-bold tracking-widest">Freezes</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 text-zinc-500 hover:text-zinc-200 hover:bg-[#2A2A2A] transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#C8F308]">badge</span>
+<span class="font-lexend uppercase text-xs font-bold tracking-widest">Staff Access</span>
+</a>
+</nav>
+<div class="mt-auto p-6 space-y-4">
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-3 rounded font-lexend font-bold uppercase text-xs tracking-widest hover:brightness-110 transition-all active:scale-95">
+                New Package
+            </button>
+<div class="border-t border-zinc-800 pt-4">
+<a class="flex items-center gap-3 px-2 py-2 text-zinc-500 hover:text-zinc-200 text-xs font-bold uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">help</span> Support
+                </a>
+<a class="flex items-center gap-3 px-2 py-2 text-zinc-500 hover:text-red-400 text-xs font-bold uppercase tracking-widest mt-2" href="#">
+<span class="material-symbols-outlined text-lg">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-8 py-4 h-20 bg-[#131313] sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-black uppercase tracking-tighter text-[#C8F308] font-headline">The Kinetic Authority</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-zinc-400 font-medium font-body hover:text-[#C8F308] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-zinc-400 font-medium font-body hover:text-[#C8F308] transition-colors duration-200" href="#">Members</a>
+<a class="text-[#C8F308] font-bold border-b-2 border-[#C8F308] pb-1 font-body" href="#">Packages</a>
+<a class="text-zinc-400 font-medium font-body hover:text-[#C8F308] transition-colors duration-200" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">search</span>
+<input class="bg-surface-container-highest border-none rounded-full pl-10 pr-4 py-2 text-xs text-on-surface w-64 focus:ring-1 focus:ring-primary-fixed" placeholder="Global Command Search..." type="text"/>
+</div>
+<button class="text-zinc-400 hover:text-primary-fixed"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-zinc-400 hover:text-primary-fixed"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed/20">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="professional portrait of a high-performance athletic director in dark athletic gear against a moody dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPF0MR5loCb4ebrBR-AavoT4ZdmYchen0r76xHSACyL7wEpKHrJ3Zha8KUJIQ5eIfCetPHKR4wC8Gv0-nFFvv8q-GaFokpLKFfnmzaAln388Al68uSIuobaZ6wM-VW35OyiRrt6SUdMAMdpALnXcZZO9msFRsATC3xmcwAZ7ARnXDShZI3EvItEXNb7BLscnX79hJGP5-efiTYUA71pDpkKRIIcavnq-Yifdq5yN_HZR9VSF965HcBZzlMwS0_J9xbBdWh69mH_Ck"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-12">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline text-5xl font-black tracking-tighter text-on-surface uppercase">Subscription Command</h2>
+<p class="font-body text-zinc-500 mt-2 max-w-xl">Configure authority-level gym access tiers, manage promotional engines, and oversee member status dynamics from a centralized hub.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest text-primary-fixed px-6 py-3 rounded font-lexend font-bold uppercase text-xs tracking-widest hover:bg-surface-container-high transition-all border border-primary-fixed/10">
+                        Generate Promo
+                    </button>
+<button class="bg-primary-fixed text-on-primary-fixed px-6 py-3 rounded font-lexend font-bold uppercase text-xs tracking-widest hover:brightness-110 transition-all shadow-lg shadow-primary-fixed/10">
+                        Create New Package
+                    </button>
+</div>
+</section>
+<!-- Package Command Center (Metrics) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-8 rounded-xl metric-wash relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-lexend uppercase text-[10px] font-bold tracking-widest text-zinc-500 mb-2">Total Active Subscriptions</p>
+<h3 class="font-headline text-6xl font-black text-primary-fixed">1,482</h3>
+<p class="text-xs text-primary-fixed-dim mt-4 flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% Growth this month
+                        </p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-primary-fixed/5 font-black group-hover:scale-110 transition-transform duration-700">group</span>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl metric-wash relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-lexend uppercase text-[10px] font-bold tracking-widest text-zinc-500 mb-2">Active Promo Redemptions</p>
+<h3 class="font-headline text-6xl font-black text-on-surface">342</h3>
+<p class="text-xs text-zinc-500 mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">confirmation_number</span> Across 5 active campaigns
+                        </p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-zinc-500/5 font-black group-hover:scale-110 transition-transform duration-700">sell</span>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl metric-wash relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-lexend uppercase text-[10px] font-bold tracking-widest text-zinc-500 mb-2">Currently Frozen Accounts</p>
+<h3 class="font-headline text-6xl font-black text-tertiary-fixed-dim">28</h3>
+<p class="text-xs text-tertiary-fixed-dim/70 mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">ac_unit</span> Potential revenue drift: $2,400
+                        </p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-tertiary-fixed-dim/5 font-black group-hover:scale-110 transition-transform duration-700">ac_unit</span>
+</div>
+</section>
+<!-- Dynamic Package Manager -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface uppercase">Active Tier Deployment</h3>
+<div class="h-[2px] flex-1 bg-surface-container-high mx-6 hidden md:block"></div>
+<button class="text-primary-fixed font-lexend font-bold text-[10px] tracking-widest uppercase hover:underline">View Archived Tiers</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Elite Package -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="h-48 relative">
+<img alt="Elite Package" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="professional gym interior with modern equipment and focused lighting for a premium atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiFaOMxwX6iY0MTNSkODZdkYBi9irecSyid5dIPlB4ypCkS62PM3pYW327Ye08Mvpz0Fbw-KkYWprzmaQjNKb9lOcYZgH-3rwzu_npwuYK7f9TkfEYupMQsgJ_lW8SRuvByyAMcmMTzDvjOrYngN9z6B6BG6roiqJNl5DuWgSLZ84EZJa3K3AEGut-8F_-D_-jJXeSkrh6-hBHiDg8gvl77VU3sdQbJclfpMW02glKdruuhyhrLHZcZelx-CpyKA_g516yT-TaELg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+<div class="absolute bottom-6 left-8">
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Most Popular</span>
+<h4 class="font-headline text-3xl font-black text-on-surface mt-2">ELITE PERFORMANCE</h4>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-baseline mb-8">
+<div class="text-4xl font-headline font-black text-primary-fixed">$150<span class="text-sm font-body text-zinc-500">/mo</span></div>
+<div class="text-right">
+<p class="font-lexend text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Freeze Cap</p>
+<p class="text-on-surface font-bold uppercase">30 Days / Year</p>
+</div>
+</div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span> 24/7 Access to all 12 Global Locations
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span> 4 Personal Training Sessions / Month
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span> Recovery Lounge &amp; Cryo Access
+                                </li>
+</ul>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-container-highest text-on-surface py-3 rounded font-lexend font-bold uppercase text-xs tracking-widest hover:bg-surface-container-high transition-all">Edit Logic</button>
+<button class="bg-surface-container-highest text-on-surface p-3 rounded hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</div>
+<!-- Foundation Package -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden group hover:bg-surface-container transition-colors">
+<div class="h-48 relative">
+<img alt="Foundations Package" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist aesthetic gym space with free weights and clean lines under bright natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-ekG5jRnqMpiEiHgI7toiX1exq5bwdAcxTPnP2rJ5hqm3N3ukNL5WupScQdbDDZV4rmo1IPi-sr9sbj8xvQCNRfmjQOkdP2hzhwljTD9puIPLOMaU3tRaLgcZBigaN887vBjns0YgRonHUdS-crn6r-5wkz7NuQTG-Mm1Ka8HwG2DZ3VxPbNcwhVud93gdvVtxSJXKKmF-iG_hhlhqBNgRiZcNKCsm_kCcpiRS8Qfm4ZRtu8oPBjqg8FAg0PIZbgtbiw2SDFqKxs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+<div class="absolute bottom-6 left-8">
+<span class="bg-zinc-800 text-zinc-400 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Entry Level</span>
+<h4 class="font-headline text-3xl font-black text-on-surface mt-2">FOUNDATIONS</h4>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-baseline mb-8">
+<div class="text-4xl font-headline font-black text-on-surface">$80<span class="text-sm font-body text-zinc-500">/mo</span></div>
+<div class="text-right">
+<p class="font-lexend text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Freeze Cap</p>
+<p class="text-on-surface font-bold uppercase">14 Days / Year</p>
+</div>
+</div>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span> Home Base Gym Access (5AM - 10PM)
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span> Locker &amp; Shower Access
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface/80">
+<span class="material-symbols-outlined text-zinc-700 text-lg">block</span> Personal Training Not Included
+                                </li>
+</ul>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-container-highest text-on-surface py-3 rounded font-lexend font-bold uppercase text-xs tracking-widest hover:bg-surface-container-high transition-all">Edit Logic</button>
+<button class="bg-surface-container-highest text-on-surface p-3 rounded hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Sections: Promo Engine & Freeze Control -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Promo Code Engine -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface uppercase">Promo Code Engine</h3>
+<p class="text-xs text-zinc-500 mt-1">Manage active acquisition campaign codes</p>
+</div>
+<button class="bg-primary-fixed/10 text-primary-fixed px-4 py-2 rounded font-lexend font-bold uppercase text-[10px] tracking-widest hover:bg-primary-fixed hover:text-on-primary-fixed transition-all">
+                            Add New Code
+                        </button>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] border-b border-zinc-800">
+<th class="pb-4">Campaign Code</th>
+<th class="pb-4">Discount</th>
+<th class="pb-4">Usage</th>
+<th class="pb-4">Expiration</th>
+<th class="pb-4 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-800/50">
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 font-headline font-bold text-on-surface">KINETIC20</td>
+<td class="py-5 text-primary-fixed font-bold">20% OFF</td>
+<td class="py-5 text-sm">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1 bg-zinc-800 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full" style="width: 74%"></div>
+</div>
+<span class="text-xs">148/200</span>
+</div>
+</td>
+<td class="py-5 text-xs text-zinc-400">Dec 31, 2024</td>
+<td class="py-5 text-right">
+<span class="bg-primary-fixed/10 text-primary-fixed px-2 py-1 rounded text-[10px] font-bold">ACTIVE</span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 font-headline font-bold text-on-surface">SUMMER_MAX</td>
+<td class="py-5 text-primary-fixed font-bold">$50 OFF</td>
+<td class="py-5 text-sm">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1 bg-zinc-800 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full" style="width: 100%"></div>
+</div>
+<span class="text-xs">50/50</span>
+</div>
+</td>
+<td class="py-5 text-xs text-zinc-400">Expired</td>
+<td class="py-5 text-right">
+<span class="bg-zinc-800 text-zinc-500 px-2 py-1 rounded text-[10px] font-bold uppercase">Depleted</span>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 font-headline font-bold text-on-surface">OPEN_HOUSE</td>
+<td class="py-5 text-primary-fixed font-bold">10% OFF</td>
+<td class="py-5 text-sm">
+<div class="flex items-center gap-2">
+<div class="w-24 h-1 bg-zinc-800 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full" style="width: 12%"></div>
+</div>
+<span class="text-xs">12/100</span>
+</div>
+</td>
+<td class="py-5 text-xs text-zinc-400">Jan 15, 2025</td>
+<td class="py-5 text-right">
+<span class="bg-primary-fixed/10 text-primary-fixed px-2 py-1 rounded text-[10px] font-bold">ACTIVE</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Member Freeze Control -->
+<div class="bg-surface-container-low rounded-xl p-8">
+<div class="mb-8">
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface uppercase">Freeze Control</h3>
+<p class="text-xs text-zinc-500 mt-1">Review pending account suspensions</p>
+</div>
+<div class="space-y-6">
+<!-- Freeze Request Card -->
+<div class="bg-surface-container p-4 rounded-lg border-l-4 border-tertiary-fixed-dim">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-zinc-800 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div>
+<p class="text-xs font-bold text-on-surface uppercase">James D. Miller</p>
+<p class="text-[10px] text-zinc-500">Elite Performance</p>
+</div>
+</div>
+<span class="bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim px-2 py-1 rounded text-[8px] font-black tracking-widest">PENDING</span>
+</div>
+<p class="text-[10px] text-zinc-400 mb-4">Requesting 14-day freeze for medical recovery starting Oct 24.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase tracking-widest py-2 rounded hover:bg-error-container hover:text-on-error-container transition-all">Deny</button>
+<button class="flex-1 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold uppercase tracking-widest py-2 rounded hover:brightness-110 transition-all">Approve</button>
+</div>
+</div>
+<!-- Freeze Request Card -->
+<div class="bg-surface-container p-4 rounded-lg border-l-4 border-zinc-700">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-zinc-800 flex items-center justify-center text-[10px] font-bold">SK</div>
+<div>
+<p class="text-xs font-bold text-on-surface uppercase">Sarah Koppel</p>
+<p class="text-[10px] text-zinc-500">Foundations</p>
+</div>
+</div>
+<span class="bg-zinc-800 text-zinc-500 px-2 py-1 rounded text-[8px] font-black tracking-widest">ON LEAVE</span>
+</div>
+<p class="text-[10px] text-zinc-400 mb-4">Frozen until Nov 12 (Travel). Auto-reactivation enabled.</p>
+<button class="w-full bg-surface-container-highest text-on-surface text-[10px] font-bold uppercase tracking-widest py-2 rounded hover:bg-zinc-700 transition-all">Adjust Duration</button>
+</div>
+<a class="block text-center text-[10px] font-bold text-primary-fixed uppercase tracking-widest py-2 border border-primary-fixed/10 rounded hover:bg-primary-fixed/5 transition-all mt-4" href="#">
+                            View All Requests (12)
+                        </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats / Branding -->
+<footer class="p-8 mt-12 border-t border-zinc-800/40 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4 text-zinc-600">
+<span class="text-[10px] font-black tracking-[0.3em] uppercase">Built for Performance</span>
+<span class="w-1 h-1 bg-zinc-700 rounded-full"></span>
+<span class="text-[10px] font-black tracking-[0.3em] uppercase">V 4.2.0-Command</span>
+</div>
+<div class="text-[10px] font-bold text-zinc-500">
+                © 2024 THE KINETIC AUTHORITY. ALL RIGHTS RESERVED.
+            </div>
+</footer>
+</main>
+<!-- Mobile BottomNavBar (Shared Component) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-zinc-800/50 flex justify-around items-center py-3 z-50">
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-[8px] font-bold uppercase tracking-tighter">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary-fixed" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[8px] font-bold uppercase tracking-tighter">Packages</span>
+</a>
+<div class="bg-primary-fixed text-on-primary-fixed p-3 rounded-full -mt-10 shadow-lg shadow-primary-fixed/20 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined text-xl">confirmation_number</span>
+<span class="text-[8px] font-bold uppercase tracking-tighter">Promo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-zinc-500" href="#">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="text-[8px] font-bold uppercase tracking-tighter">User</span>
+</a>
+</nav>
+</body></html>

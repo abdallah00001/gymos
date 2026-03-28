@@ -1,0 +1,121 @@
+services:
+  # PHP-FPM Application Server
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: gymos-php
+    restart: unless-stopped
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: gymos
+      DB_USERNAME: gymos
+      DB_PASSWORD: gymos_secret
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+    networks:
+      - gymos
+
+  # Nginx Web Server
+  nginx:
+    image: nginx:alpine
+    container_name: gymos-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    networks:
+      - gymos
+
+  # PostgreSQL 16 Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: gymos-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: gymos
+      POSTGRES_USER: gymos
+      POSTGRES_PASSWORD: gymos_secret
+    volumes:
+      - gymos_postgres_data:/var/lib/postgresql/data
+    networks:
+      - gymos
+
+  # Redis 7 Cache & Queue
+  redis:
+    image: redis:7-alpine
+    container_name: gymos-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - gymos_redis_data:/data
+    networks:
+      - gymos
+
+  # MeiliSearch (Full-text search)
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    container_name: gymos-meilisearch
+    restart: unless-stopped
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: gymos_meili_key
+    volumes:
+      - gymos_meili_data:/meili_data
+    networks:
+      - gymos
+
+  # Soketi WebSocket Server (Pusher-compatible)
+  soketi:
+    image: quay.io/soketi/soketi:1.6-16-debian
+    container_name: gymos-soketi
+    restart: unless-stopped
+    ports:
+      - "6001:6001"
+      - "9601:9601"
+    environment:
+      SOKETI_DEFAULT_APP_ID: gymos
+      SOKETI_DEFAULT_APP_KEY: gymos-key
+      SOKETI_DEFAULT_APP_SECRET: gymos-secret
+      SOKETI_DEBUG: "1"
+    networks:
+      - gymos
+
+  # Mailhog (Local email testing)
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: gymos-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - gymos
+
+volumes:
+  gymos_postgres_data:
+  gymos_redis_data:
+  gymos_meili_data:
+
+networks:
+  gymos:
+    driver: bridge

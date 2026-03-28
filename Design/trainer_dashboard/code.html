@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Authority | Trainer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#690005",
+                        "outline": "#8f9379",
+                        "on-primary-container": "#576c00",
+                        "primary-fixed": "#c8f308",
+                        "primary": "#ffffff",
+                        "outline-variant": "#444933",
+                        "on-primary": "#293500",
+                        "error": "#ffb4ab",
+                        "surface": "#131313",
+                        "secondary": "#b9c7e0",
+                        "on-tertiary-container": "#ba3200",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-secondary-container": "#abb9d2",
+                        "primary-fixed-dim": "#afd500",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#233144",
+                        "secondary-fixed": "#d5e3fd",
+                        "secondary-container": "#3c4a5e",
+                        "on-primary-fixed-variant": "#3d4c00",
+                        "on-primary-fixed": "#171e00",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#afd500",
+                        "surface-bright": "#393939",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "primary-container": "#c8f308",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "on-tertiary-fixed": "#3b0900",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#ffdbd1",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary": "#5f1500",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c5c9ad",
+                        "on-tertiary-fixed-variant": "#862200",
+                        "tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "inverse-primary": "#526600",
+                        "surface-container-lowest": "#0e0e0e",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-dim": "#131313"
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .brutalist-card {
+            border-left: 4px solid #c8f308;
+        }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<aside class="bg-[#1C1B1B] dark:bg-[#1C1B1B] h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-8 z-50">
+<div class="px-6 mb-12">
+<h1 class="text-xl font-black text-[#D1FD1F] uppercase font-lexend tracking-wider">The Kinetic Authority</h1>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.2em] mt-1">Performance Hub</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:text-white hover:bg-[#2A2A2A] transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:text-white hover:bg-[#2A2A2A] transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="badge">badge</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#D1FD1F] border-l-4 border-[#D1FD1F] bg-[#2A2A2A] font-bold active:scale-95 transition-transform group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Trainers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:text-white hover:bg-[#2A2A2A] transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="group">group</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Trainees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:text-white hover:bg-[#2A2A2A] transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="inventory_2">inventory_2</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:text-white hover:bg-[#2A2A2A] transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span class="font-lexend font-bold uppercase tracking-wider text-sm">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-4 rounded-lg font-lexend font-black uppercase tracking-widest text-sm hover:brightness-110 transition-all active:scale-95">
+                New Entry
+            </button>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="docked full-width top-0 sticky z-40 bg-[#131313]/60 backdrop-blur-xl flex justify-between items-center w-full px-8 py-4 ml-64 max-w-[calc(100%-16rem)] border-b-0">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-[#D1FD1F]" data-icon="search">search</span>
+<input class="bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-2 text-sm font-lexend focus:ring-1 focus:ring-[#D1FD1F] w-64 placeholder:text-zinc-600" placeholder="SEARCH TRAINEES..." type="text"/>
+</div>
+<nav class="flex gap-6">
+<a class="font-lexend text-sm font-semibold uppercase text-zinc-400 hover:text-white transition-all" href="#">Schedules</a>
+<a class="font-lexend text-sm font-semibold uppercase text-zinc-400 hover:text-white transition-all" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-zinc-400 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-zinc-400 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="flex items-center gap-3 border-l border-zinc-800 pl-6">
+<div class="text-right">
+<p class="text-xs font-lexend font-bold uppercase text-white">Alex Volkov</p>
+<p class="text-[10px] font-lexend font-medium uppercase text-[#D1FD1F]">Senior Trainer</p>
+</div>
+<img alt="Trainer Profile" class="w-10 h-10 rounded-full border-2 border-[#D1FD1F] object-cover" data-alt="close-up portrait of a professional fitness trainer with intense focus, dark moody gym background, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyGHFIFN4bgckY3i9_YqeXB3_U3XxX96mkt0dWM1uynuYP8ohD44ae0rrk7ZTAwWFB53C9kDc0a8oBCDefWIsMhITCvL2HJ6TT0Y3A7kJOp06KTYP77K9gRptjNBXPzmqwe2X_ihgN5oEtPJFYjcDRepaOsuo26VVaujEfIq7eMd-5Lp0k-KRXErSMd0UXkMXennGqNScTdoeIfbiYDCrwOD4KSpD8iLWDbPSmVxQiqX3TSWqSnR6XexSx8L9zDFXov-_uHz77srM"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 p-8">
+<!-- Dashboard Header -->
+<section class="mb-12">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-6xl font-headline font-black uppercase tracking-tighter text-white leading-none">TRAINER COMMAND</h2>
+<p class="text-primary-fixed font-headline font-bold uppercase tracking-widest mt-2">Managing 12 Active Trainees</p>
+</div>
+<div class="hidden lg:block">
+<div class="bg-surface-container-high px-6 py-4 rounded-xl border-l-4 border-primary-fixed">
+<p class="text-[10px] font-lexend font-bold text-zinc-500 uppercase tracking-widest">System Status</p>
+<p class="text-sm font-lexend font-bold text-white uppercase mt-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+                            Live Sync Active
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Metric Hero Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Active Trainees -->
+<div class="bg-surface-container-high p-8 rounded-xl relative overflow-hidden group hover:bg-surface-container-highest transition-all">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="person_play">person_play</span>
+</div>
+<p class="text-xs font-headline font-black text-zinc-500 uppercase tracking-[0.3em] mb-4">ACTIVE TRAINEES</p>
+<div class="flex items-baseline gap-4">
+<span class="text-7xl font-headline font-black text-white">12</span>
+<span class="text-primary-fixed font-bold text-sm uppercase">Steady</span>
+</div>
+<div class="mt-6 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[75%]"></div>
+</div>
+</div>
+<!-- Compliance -->
+<div class="bg-surface-container-high p-8 rounded-xl relative overflow-hidden group hover:bg-surface-container-highest transition-all">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="verified">verified</span>
+</div>
+<p class="text-xs font-headline font-black text-zinc-500 uppercase tracking-[0.3em] mb-4">AVG COMPLIANCE</p>
+<div class="flex items-baseline gap-4">
+<span class="text-7xl font-headline font-black text-white">88%</span>
+<span class="text-primary-fixed font-bold text-sm uppercase">Training &amp; Diet</span>
+</div>
+<div class="mt-6 w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[88%]"></div>
+</div>
+</div>
+<!-- Feedback Requests -->
+<div class="bg-surface-container-high p-8 rounded-xl relative overflow-hidden group hover:bg-surface-container-highest transition-all border-l-4 border-tertiary-fixed-dim">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="pending_actions" style="color: #ffb5a0">pending_actions</span>
+</div>
+<p class="text-xs font-headline font-black text-zinc-500 uppercase tracking-[0.3em] mb-4">PENDING FEEDBACK</p>
+<div class="flex items-baseline gap-4">
+<span class="text-7xl font-headline font-black text-white">4</span>
+<span class="text-tertiary-fixed-dim font-bold text-sm uppercase">Requests</span>
+</div>
+<div class="mt-6 flex gap-1">
+<div class="h-2 w-8 bg-tertiary-fixed-dim rounded-sm"></div>
+<div class="h-2 w-8 bg-tertiary-fixed-dim rounded-sm"></div>
+<div class="h-2 w-8 bg-tertiary-fixed-dim rounded-sm"></div>
+<div class="h-2 w-8 bg-tertiary-fixed-dim rounded-sm"></div>
+<div class="h-2 w-8 bg-zinc-800 rounded-sm"></div>
+</div>
+</div>
+</section>
+<!-- Trainee Management Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-2xl font-headline font-black uppercase text-white">Active Roster</h3>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container-high text-zinc-400 hover:text-white rounded-md transition-all">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 bg-surface-container-high text-zinc-400 hover:text-white rounded-md transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low overflow-hidden rounded-2xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest">Trainee</th>
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest">Primary Goal</th>
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest">Latest InBody</th>
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest">Compliance</th>
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest">Last Session</th>
+<th class="px-6 py-4 text-[10px] font-headline font-black text-zinc-500 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-800/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Trainee 1" class="w-10 h-10 rounded object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="portrait of a muscular man in athletic wear, dramatic side lighting, dark industrial gym setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxX3pWMZfuak_c8KB4yrm7DjNaeJ_OBCQdALGoxudM6hGGb4dV-_JEVIOMdsY6dwo9paixon4-BBgyG96XTKzRkDI6dNQWOlh5mOeKyQRKUfOLteBPxB3jBBnJ_NTioRvN46wR4LuNF3gkeXC3yZdHK6C31R6J4FcBEn1uP_-62a_ykBYwiWY-dVmUqhrlomcRAYm7nqXOzfpgyg1JlR0i4p2OKQ-IPIeSapYFpt63HHM5vMIAgEFytSXG7iuqlvSd4tCSbhoIpaI"/>
+<div>
+<p class="text-sm font-lexend font-bold text-white uppercase">Marcus Thorne</p>
+<p class="text-[10px] text-zinc-500 uppercase font-medium">Joined 4 months ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/30 text-secondary px-3 py-1 rounded-sm text-[10px] font-lexend font-bold uppercase tracking-wider">Hypertrophy</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-lexend text-white">
+<span class="font-bold">94.2kg</span> <span class="text-zinc-500">/ 12.4% BF</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-32">
+<div class="flex justify-between mb-1">
+<span class="text-[9px] font-bold text-primary-fixed">92%</span>
+</div>
+<div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[92%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs">
+<p class="text-white font-bold">Today, 08:00</p>
+<p class="text-[9px] text-primary-fixed uppercase font-bold">Present</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest p-2 rounded hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+<button class="bg-primary-fixed text-on-primary-fixed p-2 rounded hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add_comment">add_comment</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Trainee 2" class="w-10 h-10 rounded object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="athletic woman focusing on training, sweating, dark moody atmosphere, soft bokeh gym lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZtLZnIstl6SdyHDzc-pHq_Jffn6bVL6U2PtI6PjMngMHmEPukW-FMmQtjBlw1f0xaHiXkPRvQoWO7fYUNKLhgBRyETazAGkjdID-Vehl1lsJzk2dvdIJWH65e6joM2KzJQQuKgCYLKRwaYvv8LKDWP0sHpab5-IuGZCSZtakzmqK2PxrTVfMG2OUVXjBoGqxMd8xAC3brP_s_aukwfpH-yu5vTnfGbA8mkB1wkmlq69vCGeRuB4TCb-yAG81L3wumJhQiDsQWm1s"/>
+<div>
+<p class="text-sm font-lexend font-bold text-white uppercase">Elena Vance</p>
+<p class="text-[10px] text-zinc-500 uppercase font-medium">Joined 2 weeks ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/20 text-tertiary-fixed-dim px-3 py-1 rounded-sm text-[10px] font-lexend font-bold uppercase tracking-wider">Fat Loss</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-lexend text-white">
+<span class="font-bold">68.5kg</span> <span class="text-zinc-500">/ 24.1% BF</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-32">
+<div class="flex justify-between mb-1">
+<span class="text-[9px] font-bold text-tertiary-fixed-dim">64%</span>
+</div>
+<div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[64%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs">
+<p class="text-white font-bold">Oct 24, 17:30</p>
+<p class="text-[9px] text-error uppercase font-bold">No Show</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest p-2 rounded hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+<button class="bg-primary-fixed text-on-primary-fixed p-2 rounded hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add_comment">add_comment</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Trainee 3" class="w-10 h-10 rounded object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="focused man in sportswear looking ahead, cinematic lighting, gritty urban gym vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfSjJE-8ee0g5fi3udU85MVdg9a3eGBFGJnO6Cz_BXaHez5Wn-urdtgFCJG7P5_-Ivi417aYFJ_rzr4HCpcTN-NXQC613_yAaakwKQnafD87v0epYyeOSIRlEE5JxpzWaNmraleWYCFxMbJD0bd-LBM5vqBt3qh33e72OWHgfiHtuh0UuJ70luu_MbZHGS7bUbSgoTqfmynEID7p79gLXoZhMZNjp0Q0zzXEL64ewqg1Nqt8HfdUSO2zG12wyIBf7dHUkUbhiUA3A"/>
+<div>
+<p class="text-sm font-lexend font-bold text-white uppercase">Jordan Smith</p>
+<p class="text-[10px] text-zinc-500 uppercase font-medium">Joined 1 year ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/30 text-secondary px-3 py-1 rounded-sm text-[10px] font-lexend font-bold uppercase tracking-wider">Performance</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-lexend text-white">
+<span class="font-bold">82.0kg</span> <span class="text-zinc-500">/ 9.8% BF</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="w-32">
+<div class="flex justify-between mb-1">
+<span class="text-[9px] font-bold text-primary-fixed">100%</span>
+</div>
+<div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-full"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs">
+<p class="text-white font-bold">Oct 25, 06:00</p>
+<p class="text-[9px] text-primary-fixed uppercase font-bold">Present</p>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest p-2 rounded hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+<button class="bg-primary-fixed text-on-primary-fixed p-2 rounded hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add_comment">add_comment</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Secondary Section: Squad Performance -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-surface-container-low p-8 rounded-2xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-2xl font-headline font-black uppercase text-white">SQUAD PERFORMANCE</h3>
+<p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Weekly Attendance Overview</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary-fixed rounded-full"></span>
+<span class="text-[10px] font-bold uppercase text-zinc-400">Present</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-zinc-800 rounded-full"></span>
+<span class="text-[10px] font-bold uppercase text-zinc-400">Absent</span>
+</div>
+</div>
+</div>
+<div class="h-48 flex items-end justify-between gap-4">
+<!-- Monday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed flex-1 rounded-sm"></div>
+<div class="bg-primary-fixed h-4 rounded-sm"></div>
+<div class="bg-zinc-800 h-2 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">MON</span>
+</div>
+<!-- Tuesday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed h-12 rounded-sm"></div>
+<div class="bg-primary-fixed h-8 rounded-sm"></div>
+<div class="bg-primary-fixed h-4 rounded-sm"></div>
+<div class="bg-zinc-800 h-6 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">TUE</span>
+</div>
+<!-- Wednesday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed flex-1 rounded-sm"></div>
+<div class="bg-primary-fixed h-10 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">WED</span>
+</div>
+<!-- Thursday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed h-24 rounded-sm"></div>
+<div class="bg-zinc-800 h-8 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">THU</span>
+</div>
+<!-- Friday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed flex-1 rounded-sm"></div>
+<div class="bg-primary-fixed h-6 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">FRI</span>
+</div>
+<!-- Saturday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-primary-fixed h-16 rounded-sm"></div>
+<div class="bg-zinc-800 h-16 rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">SAT</span>
+</div>
+<!-- Sunday -->
+<div class="flex-1 flex flex-col items-center gap-4">
+<div class="w-full flex flex-col-reverse gap-1 h-full">
+<div class="bg-zinc-800 h-full rounded-sm"></div>
+</div>
+<span class="text-[10px] font-bold uppercase text-zinc-500">SUN</span>
+</div>
+</div>
+</div>
+<!-- Side Card: Training Tip / Motivational -->
+<div class="bg-primary-fixed p-8 rounded-2xl flex flex-col justify-between text-on-primary-fixed relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="bolt">bolt</span>
+</div>
+<div>
+<span class="material-symbols-outlined text-4xl mb-4" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+<h4 class="text-3xl font-headline font-black uppercase leading-tight mb-4">OPTIMIZE RECOVERY CYCLES</h4>
+<p class="text-sm font-lexend font-bold leading-relaxed opacity-80">Check compliance for Trainee Elena. High frequency of missed sessions often indicates excessive CNS fatigue or low motivation. Schedule a 1:1 check-in.</p>
+</div>
+<button class="mt-8 border-2 border-on-primary-fixed py-3 rounded-lg font-lexend font-black uppercase tracking-widest text-xs hover:bg-on-primary-fixed hover:text-primary-fixed transition-all">
+                    Action Insights
+                </button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-12 right-12 flex flex-col items-end gap-4 z-50">
+<button class="group flex items-center gap-4 bg-primary-fixed text-on-primary-fixed p-1 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all">
+<span class="pl-6 font-lexend font-black uppercase tracking-widest text-sm hidden group-hover:block">ADD NEW TRAINEE</span>
+<div class="bg-on-primary-fixed text-primary-fixed w-14 h-14 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="person_add">person_add</span>
+</div>
+</button>
+<button class="group flex items-center gap-4 bg-white text-black p-1 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all">
+<span class="pl-6 font-lexend font-black uppercase tracking-widest text-sm hidden group-hover:block">LOG SESSION</span>
+<div class="bg-black text-white w-14 h-14 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="history_edu">history_edu</span>
+</div>
+</button>
+</div>
+</body></html>
